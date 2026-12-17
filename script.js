@@ -94,12 +94,12 @@ const DOCS = [
   },
   {
     type: "video",
-    category: "Jaringan & Server",
-    title: "Simulasi Arsitektur Jaringan — MikroTik & VoIP",
-    date: "2026-01-12",
-    desc: "Perancangan jaringan lokal dengan Routing, VLAN, DHCP, Firewall, dan Hotspot pada perangkat MikroTik, dilengkapi simulasi VoIP di Cisco Packet Tracer.",
-    thumb: "https://picsum.photos/seed/mikrotik-voip/800/500.jpg",
-    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+    category: "Otomasi & Robotika",
+    title: "Simulasi Industri Menggunakan Software Factory I/O",
+    date: "2026-12-03",
+    desc: "Mulai dari pengolahan material mentah menjadi material yang siap digunakan menggunakan Robot Industri dan mesin CNC, hingga pemilahan otomatis berbasis Vision Sensor. Khusus untuk material berwarna Metal, Two-Axis Robot akan memindahkannya ke dalam box kemasan secara presisi dengan bantuan Diffuse Sensor sebagai titik henti. Setelah 3 material metal terisi, box akan otomatis berganti ke box berikutnya!",
+    thumb: "img/thumb-f.jpg",
+    video: "vid/simulasi.mp4"
   },
   {
     type: "photo",
