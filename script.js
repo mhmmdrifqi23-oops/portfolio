@@ -79,59 +79,6 @@ if(REDUCED){
   })();
 }
 
-/* ---------- Terminal typing animation ---------- */
-const termBody = $('#termBody');
-const PROMPT = '<span class="t-user">rifqi@debian</span><span class="t-c">:</span><span class="t-path">~</span><span class="t-c">$ </span>';
-const STEPS = [
-  { cmd:'whoami', out:[
-      ['muhammad-rifqi','d'],
-      ['Siswa TKJ — SMK PGRI 20 Jakarta · Jakarta Timur','d'] ]},
-  { cmd:'sudo systemctl status apache2 --no-pager', out:[
-      ['● apache2.service — The Apache HTTP Server','w'],
-      ['   Active: active (running) — sejak boot ✓','g'],
-      ['   Apache2 · BIND9 · MariaDB · ProFTPD · Squid — terpasang','d'] ]},
-  { cmd:'/interface vlan add name=vlan10 vlan-id=10', out:[
-      ['VLAN 10 aktif — Routing · DHCP · Firewall · Hotspot ✓','g'] ]},
-  { cmd:'./lexium_cobot --load e_time_pnj_2026.arm', out:[
-      ['Memuat program Collaborative Robot (Schneider Electric)...','d'],
-      ['Sequence siap dijalankan — presisi tinggi ✓','g'],
-      ['★ E-Time PNJ 2026 — Juara 2 Tingkat Nasional','y'] ]},
-  { cmd:'echo "Mari berkolaborasi!"', out:[
-      ['Mari berkolaborasi! — muhammad.rifqi2376@gmail.com','b'] ]}
-];
-function outLine(text, cls){
-  const o = document.createElement('div');
-  o.className = 'term-out t-' + cls;
-  o.textContent = text;
-  termBody.appendChild(o);
-  termBody.scrollTop = termBody.scrollHeight;
-}
-async function runTerminal(){
-  termBody.innerHTML = '';
-  for(const st of STEPS){
-    const line = document.createElement('div');
-    line.className = 'term-line';
-    line.innerHTML = PROMPT + '<span class="t-cmd"></span><span class="t-cursor"></span>';
-    termBody.appendChild(line);
-    const cmdSpan = line.querySelector('.t-cmd');
-    if(REDUCED){
-      cmdSpan.textContent = st.cmd;
-      line.querySelector('.t-cursor').remove();
-    } else {
-      for(const ch of st.cmd){ cmdSpan.textContent += ch; await sleep(24 + Math.random()*34); }
-      await sleep(300);
-      line.querySelector('.t-cursor').remove();
-    }
-    for(const [txt, cls] of st.out){
-      outLine(txt, cls);
-      if(!REDUCED) await sleep(150);
-    }
-    if(!REDUCED) await sleep(500);
-  }
-  if(!REDUCED){ await sleep(4500); runTerminal(); }
-}
-runTerminal();
-
 /* ============================================================
    ★★★  DOKUMENTASI — TAMBAH / PERBARUI ENTRI DI SINI  ★★★
    ------------------------------------------------------------
