@@ -43,23 +43,6 @@ const revIO = new IntersectionObserver(es => {
 }, {threshold:.12, rootMargin:'0px 0px -30px 0px'});
  $$('.reveal').forEach(el => REDUCED ? el.classList.add('in') : revIO.observe(el));
 
-/* ---------- Animated counters ---------- */
-const ease = t => 1 - Math.pow(1 - t, 3);
-function countUp(el){
-  const target = +el.dataset.count, suffix = el.dataset.suffix || '';
-  if(REDUCED){ el.textContent = target + suffix; return; }
-  const t0 = performance.now(), dur = 1500;
-  (function frame(t){
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(target * ease(p)) + suffix;
-    if(p < 1) requestAnimationFrame(frame);
-  })(t0);
-}
-const cntIO = new IntersectionObserver(es => es.forEach(e => {
-  if(e.isIntersecting){ countUp(e.target); cntIO.unobserve(e.target); }
-}), {threshold:.5});
- $$('.stat-num').forEach(el => cntIO.observe(el));
-
 /* ---------- Hero typewriter subtitle ---------- */
 const roles = ['Administrator Jaringan & Server', 'Otomasi Industri — Cobot & PLC', 'Web Server & Pengembangan Web'];
 const typedEl = $('#typed'), typedCursor = $('#typedCursor');
@@ -155,10 +138,6 @@ const DOCS = [
     image: "https://picsum.photos/seed/lab-mikrotik/1200/800.jpg"
   }
 ];
-
-/* Statistik "Dokumentasi" mengikuti jumlah entri di atas secara otomatis */
-const statDocsEl = $('#statDocs');
-if(statDocsEl) statDocsEl.dataset.count = DOCS.length;
 
 const ICONS = {
   play:   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.6-6.86a1.05 1.05 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>',
